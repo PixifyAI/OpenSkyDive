@@ -1,0 +1,15 @@
+[package]
+name = "osd-sidecar"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+osd-core.workspace = true
+anyhow.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+futures-util.workspace = true
+sysinfo.workspace = true
+dirs.workspace = true
+serde_json.workspace = true
+tracing.workspace = true

@@ -1,0 +1,60 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/osd-core",
+    "crates/osd-coords",
+    "crates/osd-capture",
+    "crates/osd-a11y",
+    "crates/osd-input",
+    "crates/osd-safety",
+    "crates/osd-inference",
+    "crates/osd-sidecar",
+    "crates/osd-audio",
+    "crates/osd-mcp",
+    "crates/osd-skills",
+    "crates/osd-store",
+    "crates/osd-orchestrator",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+futures-util = "0.3"
+base64 = "0.22"
+toml = "0.8"
+regex = "1"
+dirs = "6"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+sysinfo = "0.33"
+cpal = "0.15"
+keyring = "3"
+
+osd-core = { path = "crates/osd-core" }
+osd-coords = { path = "crates/osd-coords" }
+osd-capture = { path = "crates/osd-capture" }
+osd-a11y = { path = "crates/osd-a11y" }
+osd-input = { path = "crates/osd-input" }
+osd-safety = { path = "crates/osd-safety" }
+osd-inference = { path = "crates/osd-inference" }
+osd-sidecar = { path = "crates/osd-sidecar" }
+osd-audio = { path = "crates/osd-audio" }
+osd-mcp = { path = "crates/osd-mcp" }
+osd-skills = { path = "crates/osd-skills" }
+osd-store = { path = "crates/osd-store" }
+osd-orchestrator = { path = "crates/osd-orchestrator" }

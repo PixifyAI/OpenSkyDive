@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --osd-bg: #080c14;
+  --osd-surface: #0e1422;
+  --osd-surface-2: #131b2e;
+  --osd-border: rgba(148, 163, 184, 0.14);
+  --osd-accent: #38bdf8;
+  --scrollbar-thumb: rgba(148, 163, 184, 0.32);
+  --scrollbar-track: transparent;
+}
+
+html,
+body,
+#root {
+  block-size: 100dvb;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Modern scrollbar styling per modern-web-guidance */
+.osd-scroll {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .osd-scroll {
+    scrollbar-width: auto;
+  }
+  .osd-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .osd-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  .osd-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+.osd-prose pre {
+  background: rgba(2, 6, 23, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin-block: 0.6rem;
+  font-size: 0.82rem;
+}
+
+.osd-prose code {
+  font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 0.84em;
+}
+
+.osd-prose p {
+  margin-block: 0.45rem;
+  line-height: 1.55;
+}
+
+.osd-prose ul,
+.osd-prose ol {
+  padding-inline-start: 1.25rem;
+  margin-block: 0.45rem;
+}
+
+@keyframes pulse-ring {
+  0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.95; }
+  70% { transform: translate(-50%, -50%) scale(1.18); opacity: 0.45; }
+  100% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.95; }
+}
+
+.osd-pulse-ring {
+  animation: pulse-ring 1.6s ease-in-out infinite;
+}

@@ -1,0 +1,11 @@
+[package]
+name = "osd-safety"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+osd-core.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+serde.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,52 @@
+# Rust / Cargo build outputs (10+ GB — never commit)
+/target/
+**/target/
+**/*.rs.bk
+*.pdb
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# Tauri / Bundle outputs
+src-tauri/gen/
+src-tauri/target/
+*.exe
+*.msi
+*.nsis
+*.dmg
+*.app
+*.AppImage
+*.deb
+*.rpm
+
+# AI Model Weights & Local Runtime Data (downloaded on first run)
+*.gguf
+*.bin
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.part
+
+# Local Databases, Logs & Secrets
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.log
+.env
+.env.*
+!.env.example
+
+# OS & Editor Junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,252 @@
+# OpenSkyDive Model Registry (Seed Defaults)
+# Models are downloaded on first run via the Hardware Probe & Model Manager — never bundled.
+
+[[preset]]
+id = "compact"
+name = "Compact / Edge (4 GB VRAM / 8 GB RAM)"
+description = "Fits GTX 1050/1650 (4 GB VRAM) & 8 GB RAM laptops. Single resident local VLM or hybrid with cloud planner."
+min_vram_gb = 0.0
+max_vram_gb = 6.0
+min_ram_gb = 6.0
+conductor_model = "qwen2.5-vl-3b-instruct"
+hands_model = "qwen2.5-vl-3b-instruct"
+watcher_model = "qwen2.5-vl-3b-instruct"
+execution_mode = "streaming_vlm"
+
+[[preset]]
+id = "featherweight"
+name = "Featherweight (8 GB VRAM / 16 GB RAM)"
+description = "Fast local 4B grounding + 4B omni-lite conductor, or pair with a frontier cloud planner."
+min_vram_gb = 6.0
+max_vram_gb = 12.0
+min_ram_gb = 12.0
+conductor_model = "gemma-4-e4b-it"
+hands_model = "holo2-4b"
+watcher_model = "gemma-4-e2b-it"
+execution_mode = "dual_brain"
+
+[[preset]]
+id = "balanced"
+name = "Balanced (16–24 GB VRAM)"
+description = "Full local Tri-Brain: sparse-MoE Conductor + Holo2-8B Hands + E2B Watcher."
+min_vram_gb = 12.0
+max_vram_gb = 28.0
+min_ram_gb = 24.0
+conductor_model = "qwen3.6-35b-a3b"
+hands_model = "holo2-8b"
+watcher_model = "gemma-4-e2b-it"
+execution_mode = "tri_brain"
+
+[[preset]]
+id = "heavy"
+name = "Heavy (32 GB+ VRAM)"
+description = "High-precision local desktop agent with 32B GUI-Owl-1.5 and Holo2-8B."
+min_vram_gb = 28.0
+max_vram_gb = 999.0
+min_ram_gb = 48.0
+conductor_model = "gui-owl-1.5-32b"
+hands_model = "holo2-8b"
+watcher_model = "gemma-4-e2b-it"
+execution_mode = "tri_brain"
+
+[[preset]]
+id = "cloud_omni"
+name = "Cloud Omni — Gemini 3.8 Live (Skydive-Class)"
+description = "Native continuous audio + screen video streaming via Gemini Live WebSocket."
+min_vram_gb = 0.0
+max_vram_gb = 999.0
+min_ram_gb = 4.0
+conductor_model = "gemini-3.8-live"
+hands_model = "qwen2.5-vl-3b-instruct"
+watcher_model = "gemini-3.8-live"
+execution_mode = "realtime_omni"
+
+# --- Local GGUF Models (Download on first run via Hugging Face) ---
+
+[[model]]
+id = "qwen2.5-vl-3b-instruct"
+name = "Qwen2.5-VL-3B Instruct (Compact Local VLM)"
+family = "qwen_vl"
+provider = "llama_sidecar"
+roles = ["conductor", "hands", "watcher"]
+license = "Apache-2.0"
+vram_gb = 2.4
+size_gb = 2.1
+vision = true
+tools = true
+audio_in = false
+realtime = false
+coord_fmt = "norm1000"
+hf_repo = "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF"
+gguf_file = "Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf"
+mmproj_file = "mmproj-Qwen2.5-VL-3B-Instruct-Q8_0.gguf"
+
+[[model]]
+id = "gemma-4-e2b-it"
+name = "Gemma 4 E2B (Ultra-Fast Edge Vision+Audio)"
+family = "gemma4"
+provider = "llama_sidecar"
+roles = ["conductor", "watcher", "guard"]
+license = "Apache-2.0"
+vram_gb = 2.2
+size_gb = 1.9
+vision = true
+tools = true
+audio_in = true
+realtime = false
+coord_fmt = "norm1000"
+hf_repo = "unsloth/gemma-4-E2B-it-GGUF"
+gguf_file = "gemma-4-E2B-it-Q4_K_M.gguf"
+mmproj_file = "mmproj-F16.gguf"
+
+[[model]]
+id = "gemma-4-e4b-it"
+name = "Gemma 4 E4B (Edge Multimodal)"
+family = "gemma4"
+provider = "llama_sidecar"
+roles = ["conductor", "hands", "watcher"]
+license = "Apache-2.0"
+vram_gb = 3.8
+size_gb = 3.2
+vision = true
+tools = true
+audio_in = true
+realtime = false
+coord_fmt = "norm1000"
+hf_repo = "unsloth/gemma-4-E4B-it-GGUF"
+gguf_file = "gemma-4-E4B-it-Q4_K_M.gguf"
+mmproj_file = "mmproj-F16.gguf"
+
+[[model]]
+id = "holo2-4b"
+name = "Holo2-4B (Fast GUI Grounder)"
+family = "holo2"
+provider = "llama_sidecar"
+roles = ["hands", "watcher"]
+license = "Apache-2.0"
+vram_gb = 3.1
+size_gb = 2.6
+vision = true
+tools = true
+audio_in = false
+realtime = false
+coord_fmt = "norm1000"
+hf_repo = "Hcompany/Holo2-4B-GGUF"
+gguf_file = "Holo2-4B-Q4_K_M.gguf"
+mmproj_file = "mmproj-F16.gguf"
+
+[[model]]
+id = "holo2-8b"
+name = "Holo2-8B (High-Precision GUI Grounder)"
+family = "holo2"
+provider = "llama_sidecar"
+roles = ["hands", "watcher"]
+license = "Apache-2.0"
+vram_gb = 5.5
+size_gb = 4.9
+vision = true
+tools = true
+audio_in = false
+realtime = false
+coord_fmt = "norm1000"
+hf_repo = "Hcompany/Holo2-8B-GGUF"
+gguf_file = "Holo2-8B-Q4_K_M.gguf"
+mmproj_file = "mmproj-F16.gguf"
+
+[[model]]
+id = "qwen3.6-35b-a3b"
+name = "Qwen3.6-35B-A3B (Sparse MoE Conductor)"
+family = "qwen3"
+provider = "llama_sidecar"
+roles = ["conductor", "planner"]
+license = "Apache-2.0"
+vram_gb = 19.5
+size_gb = 18.2
+vision = true
+tools = true
+audio_in = false
+realtime = false
+coord_fmt = "norm1000"
+hf_repo = "unsloth/Qwen3.6-35B-A3B-GGUF"
+gguf_file = "Qwen3.6-35B-A3B-Q4_K_M.gguf"
+mmproj_file = ""
+
+[[model]]
+id = "gui-owl-1.5-32b"
+name = "GUI-Owl-1.5-32B (OSWorld Desktop Agent)"
+family = "gui_owl"
+provider = "llama_sidecar"
+roles = ["conductor", "hands"]
+license = "Apache-2.0"
+vram_gb = 21.0
+size_gb = 19.5
+vision = true
+tools = true
+audio_in = false
+realtime = false
+coord_fmt = "norm1000"
+hf_repo = "mPLUG/GUI-Owl-1.5-32B-GGUF"
+gguf_file = "GUI-Owl-1.5-32B-Q4_K_M.gguf"
+mmproj_file = "mmproj-F16.gguf"
+
+# --- Frontier / Cloud API Models ---
+
+[[model]]
+id = "gemini-3.8-live"
+name = "Gemini 3.8 Live (Realtime Audio+Video WebSocket)"
+family = "gemini"
+provider = "gemini_live"
+roles = ["conductor"]
+license = "Proprietary"
+vram_gb = 0.0
+size_gb = 0.0
+vision = true
+tools = true
+audio_in = true
+realtime = true
+coord_fmt = "norm1000"
+
+[[model]]
+id = "gemini-2.5-flash"
+name = "Gemini 2.5 Flash (Fast Vision + Tools)"
+family = "gemini"
+provider = "gemini"
+roles = ["conductor", "planner", "hands"]
+license = "Proprietary"
+vram_gb = 0.0
+size_gb = 0.0
+vision = true
+tools = true
+audio_in = true
+realtime = false
+coord_fmt = "norm1000"
+
+[[model]]
+id = "gpt-5.4"
+name = "OpenAI GPT-5.4 (Frontier Vision + Computer Use)"
+family = "openai"
+provider = "openai"
+roles = ["conductor", "planner", "hands"]
+license = "Proprietary"
+vram_gb = 0.0
+size_gb = 0.0
+vision = true
+tools = true
+audio_in = false
+realtime = false
+coord_fmt = "norm1000"
+
+[[model]]
+id = "claude-sonnet-4-6"
+name = "Anthropic Claude Sonnet 4.6 (Computer Use)"
+family = "anthropic"
+provider = "anthropic"
+roles = ["conductor", "planner"]
+license = "Proprietary"
+vram_gb = 0.0
+size_gb = 0.0
+vision = true
+tools = true
+audio_in = false
+realtime = false
+coord_fmt = "norm1000"

@@ -1,0 +1,10 @@
+[package]
+name = "osd-audio"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+osd-core.workspace = true
+cpal.workspace = true
+anyhow.workspace = true
+tracing.workspace = true

@@ -1,0 +1,3 @@
+{"a":"say","text":"Running a quick health check on your active project."}
+{"a":"shell","cmd":"{{command}}"}
+{"a":"done","summary":"Project check complete."}

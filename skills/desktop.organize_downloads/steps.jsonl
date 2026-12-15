@@ -1,0 +1,3 @@
+{"a":"say","text":"Checking your Downloads folder to see what can be organized."}
+{"a":"shell","cmd":"Get-ChildItem -File \"$HOME\\Downloads\" | Select-Object Name, Extension, Length | ConvertTo-Json"}
+{"a":"done","summary":"Inspected Downloads and ready to organize."}

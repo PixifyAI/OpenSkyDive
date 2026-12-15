@@ -1,0 +1,8 @@
+[package]
+name = "osd-coords"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+osd-core.workspace = true
+regex.workspace = true
